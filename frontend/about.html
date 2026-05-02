@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AURELIA | The Atelier</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="site-header">
+        <a href="index.html" class="logo">AURELIA</a>
+        <nav>
+            <ul class="nav-links">
+                <li><a href="index.html">Collections</a></li>
+                <li><a href="about.html" class="active">Atelier</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+        <div class="cart-icon-wrapper" onclick="toggleCart()">
+            <svg viewBox="0 0 24 24">
+                <path d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span class="cart-count" id="cart-count" style="display: none;">0</span>
+        </div>
+    </header>
+
+    <!-- Cart Overlay & Drawer -->
+    <div class="cart-overlay" id="cart-overlay" onclick="closeCart()"></div>
+    <div class="cart-drawer" id="cart-drawer">
+        <div class="cart-header">
+            <h2>Your Curation</h2>
+            <button class="close-cart" onclick="closeCart()">&times;</button>
+        </div>
+        <div class="cart-items" id="cart-items"></div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total</span>
+                <span id="cart-total-amount">$0.00</span>
+            </div>
+            <button class="checkout-btn" onclick="window.location.href='checkout.html'">Proceed to Checkout</button>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main>
+        <section class="about-hero fade-in">
+        </section>
+
+        <section class="about-content fade-in">
+            <h2>Our Ethos</h2>
+            <p>Founded in the heart of Milan, Aurelia represents the pinnacle of modern sartorial expression. We believe that true luxury is quiet, uncompromising, and deeply personal.</p>
+            <p>Every garment is a testament to our dedication to craftsmanship. We source only the finest materials—from rich Italian silks to hand-combed Mongolian cashmere—ensuring that each piece not only looks exquisite but feels extraordinary against the skin.</p>
+            <p>Aurelia is not just a brand; it is an atelier dedicated to those who appreciate the poetry in details.</p>
+        </section>
+    </main>
+
+    <!-- Chat FAB & Window -->
+    <div class="chat-fab" id="chat-fab">
+        <svg viewBox="0 0 24 24">
+            <path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 14H6l-2 2V4h16v12z"/>
+        </svg>
+    </div>
+    
+    <div class="chat-window" id="chat-window">
+        <div class="chat-header">
+            <h3>Aurelia Concierge</h3>
+            <button class="close-chat" id="close-chat">&times;</button>
+        </div>
+        <div class="chat-messages" id="chat-messages">
+            <div class="message bot">Welcome to Aurelia. I am your personal digital concierge. How may I assist you today?</div>
+        </div>
+        <div class="chat-input-area">
+            <input type="text" id="chat-input" placeholder="Inquire about our pieces...">
+            <button class="chat-send-btn" id="chat-send-btn">Send</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AURELIA | Checkout</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="site-header scrolled">
+        <a href="index.html" class="logo">AURELIA</a>
+        <nav>
+            <ul class="nav-links">
+                <li><a href="index.html">Collections</a></li>
+                <li><a href="about.html">Atelier</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+        <div class="cart-icon-wrapper" onclick="toggleCart()">
+            <svg viewBox="0 0 24 24">
+                <path d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span class="cart-count" id="cart-count" style="display: none;">0</span>
+        </div>
+    </header>
+
+    <!-- Cart Overlay & Drawer -->
+    <div class="cart-overlay" id="cart-overlay" onclick="closeCart()"></div>
+    <div class="cart-drawer" id="cart-drawer">
+        <div class="cart-header">
+            <h2>Your Curation</h2>
+            <button class="close-cart" onclick="closeCart()">&times;</button>
+        </div>
+        <div class="cart-items" id="cart-items"></div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total</span>
+                <span id="cart-total-amount">$0.00</span>
+            </div>
+            <button class="checkout-btn" onclick="closeCart()">Continue Shopping</button>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main>
+        <div class="checkout-container fade-in">
+            <!-- Left Side: Order Summary -->
+            <div class="order-summary" id="checkout-order-summary">
+                <!-- Populated by JS -->
+            </div>
+            
+            <!-- Right Side: Payment Form -->
+            <div class="payment-details">
+                <h2 style="font-family: var(--font-serif); font-weight:400; font-size:1.8rem; margin-bottom: 2rem;">Secure Checkout</h2>
+                <form id="checkout-form">
+                    <div class="form-group">
+                        <label for="name">Full Name</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    
+                    <div style="border-top: 1px solid var(--color-light-gray); margin: 2rem 0;"></div>
+                    
+                    <h3 style="font-size:1.1rem; margin-bottom:1rem;">Payment Information</h3>
+                    <div class="form-group">
+                        <label for="card">Card Number</label>
+                        <input type="text" id="card" placeholder="xxxx xxxx xxxx xxxx" required>
+                    </div>
+                    <div style="display:flex; gap:1rem;">
+                        <div class="form-group" style="flex:1;">
+                            <label for="expiry">Expiry Date</label>
+                            <input type="text" id="expiry" placeholder="MM/YY" required>
+                        </div>
+                        <div class="form-group" style="flex:1;">
+                            <label for="cvv">CVV</label>
+                            <input type="text" id="cvv" placeholder="123" required>
+                        </div>
+                    </div>
+                    
+                    <div style="display:flex; justify-content:space-between; margin: 2rem 0; font-size:1.2rem; font-weight:600;">
+                        <span>Total to Pay</span>
+                        <span id="checkout-total">$0.00</span>
+                    </div>
+
+                    <button type="submit" class="btn btn-gold" style="width: 100%;">Pay Now</button>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <!-- Chat FAB & Window -->
+    <div class="chat-fab" id="chat-fab">
+        <svg viewBox="0 0 24 24">
+            <path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 14H6l-2 2V4h16v12z"/>
+        </svg>
+    </div>
+    
+    <div class="chat-window" id="chat-window">
+        <div class="chat-header">
+            <h3>Aurelia Concierge</h3>
+            <button class="close-chat" id="close-chat">&times;</button>
+        </div>
+        <div class="chat-messages" id="chat-messages">
+            <div class="message bot">Welcome to Aurelia. I am your personal digital concierge. How may I assist you today?</div>
+        </div>
+        <div class="chat-input-area">
+            <input type="text" id="chat-input" placeholder="Inquire about our pieces...">
+            <button class="chat-send-btn" id="chat-send-btn">Send</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
